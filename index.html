@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jonathan Sebastian Moiras — AI Engineer</title>
+  <meta name="description" content="Jonathan Sebastian Moiras — building LLM apps, multi-agent systems and AI platforms." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="logo">JSM</a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero container">
+      <p class="eyebrow reveal">Hi, I'm</p>
+      <h1 class="reveal">Jonathan Sebastian Moiras</h1>
+      <p class="tagline reveal">Building AI that's useful, from LLM apps and multi-agent systems to models served in production.</p>
+      <div class="hero-actions reveal">
+        <a href="#projects" class="btn btn-primary">View projects</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section container">
+      <h2 class="section-title reveal">About</h2>
+      <div class="about reveal">
+        <p>
+          I'm into AI, especially <strong>large language models</strong>. I'm learning to build
+          AI-integrated applications and <strong>multi-agent systems</strong>, and I'm interested in the
+          platform side of AI: deploying and serving models with tools like <strong>vLLM</strong>.
+        </p>
+        <p>
+          Most of my work is in Python, where I build anything from quick Streamlit prototypes to
+          agent workflows with LangGraph and APIs with FastAPI.
+        </p>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section container">
+      <h2 class="section-title reveal">Projects</h2>
+      <div class="projects">
+        <article class="card reveal">
+          <span class="card-num">01</span>
+          <h3>Movie Recommendation System</h3>
+          <p>A Netflix-style recommender that suggests films using collaborative filtering, content-based filtering and a hybrid of both.</p>
+          <ul class="tags"><li>Python</li><li>Pandas</li><li>Scikit-learn</li><li>Streamlit</li></ul>
+          <a class="card-link" href="https://github.com/sebastianmoiras" target="_blank" rel="noopener">View on GitHub <span>→</span></a>
+        </article>
+
+        <article class="card reveal">
+          <span class="card-num">02</span>
+          <h3>RAG Assistant</h3>
+          <p>A retrieval-augmented generation app that answers questions from your own documents by pairing a vector store with an LLM.</p>
+          <ul class="tags"><li>LangChain</li><li>Vector DB</li><li>LLM</li><li>Streamlit</li></ul>
+          <a class="card-link" href="https://github.com/sebastianmoiras" target="_blank" rel="noopener">View on GitHub <span>→</span></a>
+        </article>
+
+        <article class="card reveal">
+          <span class="card-num">03</span>
+          <h3>Text-to-SQL Agent</h3>
+          <p>An agent that turns plain-English questions into SQL queries, runs them against a database and explains the results.</p>
+          <ul class="tags"><li>LangGraph</li><li>LangChain</li><li>SQL</li><li>FastAPI</li></ul>
+          <a class="card-link" href="https://github.com/sebastianmoiras" target="_blank" rel="noopener">View on GitHub <span>→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section container">
+      <h2 class="section-title reveal">Skills</h2>
+      <div class="skills reveal">
+        <div class="skill-group">
+          <h4>Language</h4>
+          <ul class="chips"><li>Python</li><li>SQL</li></ul>
+        </div>
+        <div class="skill-group">
+          <h4>AI &amp; LLM</h4>
+          <ul class="chips"><li>LangChain</li><li>LangGraph</li><li>RAG</li><li>Multi-agent systems</li></ul>
+        </div>
+        <div class="skill-group">
+          <h4>Apps &amp; APIs</h4>
+          <ul class="chips"><li>Streamlit</li><li>FastAPI</li></ul>
+        </div>
+        <div class="skill-group">
+          <h4>Learning now</h4>
+          <ul class="chips chips-muted"><li>vLLM</li><li>Model deployment</li><li>AI platform engineering</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section container contact">
+      <h2 class="section-title reveal">Let's talk</h2>
+      <p class="contact-text reveal">Open to collaborations, internships, or just a chat about AI.</p>
+      <a class="contact-email reveal" href="mailto:jonathansebastian858@gmail.com">jonathansebastian858@gmail.com</a>
+      <div class="socials reveal">
+        <a href="https://github.com/sebastianmoiras" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/jonathan-sebastian-9212b0291/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>© <span id="year"></span> Jonathan Sebastian Moiras</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
