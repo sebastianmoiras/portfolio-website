@@ -1,0 +1,49 @@
+# Pings the demo backends every few days so the free tiers behind them
+# (two Supabase projects, Hugging Face Spaces) are not paused for inactivity.
+#
+# Set these as repository variables (Settings -> Secrets and variables -> Actions -> Variables):
+#   TEXT_TO_SQL_API  e.g. https://text-to-query-xxx.vercel.app   (touches the Text-to-SQL Supabase project)
+#   DIY_RAG_API      e.g. https://diy-rag-xxx.vercel.app         (same Supabase project, diyrag schema)
+#   NOTFLIX_API      e.g. https://<user>-notflix-api.hf.space     (wakes the Space; its startup touches movierecsys)
+# Any variable left empty is skipped.
+#
+# Note: GitHub turns off scheduled workflows in a repo with no commits for 60 days.
+# If that happens, re-enable it from the Actions tab.
+
+name: Keep demos alive
+
+on:
+  schedule:
+    - cron: "0 1 */2 * *" # every 2 days, 01:00 UTC
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TEXT_TO_SQL_API: ${{ vars.TEXT_TO_SQL_API }}
+      DIY_RAG_API: ${{ vars.DIY_RAG_API }}
+      NOTFLIX_API: ${{ vars.NOTFLIX_API }}
+    steps:
+      - name: Ping backends
+        run: |
+          failed=0
+
+          ping() {
+            name="$1"; shift
+            echo "::group::$name"
+            if curl --fail --silent --show-error --max-time 180 --retry 3 --retry-delay 30 "$@"; then
+              echo; echo "$name OK"
+            else
+              echo "::warning::$name did not respond"
+              failed=1
+            fi
+            echo "::endgroup::"
+          }
+
+          [ -n "$TEXT_TO_SQL_API" ] && ping "text-to-query (Supabase)" "${TEXT_TO_SQL_API%/}/health-check?deep=true"
+          [ -n "$DIY_RAG_API" ] && ping "diy-rag (Supabase)" -H "X-Session-Id: keepalive-ping" "${DIY_RAG_API%/}/documents/status"
+          [ -n "$NOTFLIX_API" ] && ping "notflix (HF Space)" "${NOTFLIX_API%/}/health"
+
+          exit $failed
