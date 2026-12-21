@@ -1,4 +1,4 @@
-// Dark / light toggle (follows the system until you pick one)
+// dark / light mode
 const root = document.documentElement;
 document.getElementById("theme-toggle").addEventListener("click", () => {
   const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -11,16 +11,16 @@ window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e)
   if (!saved) root.setAttribute("data-theme", e.matches ? "dark" : "light");
 });
 
-// Footer year
+// tahun di footer
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Nav border once the page is scrolled
+// border nav pas di-scroll
 const nav = document.getElementById("nav");
 const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-// Fade elements in as they scroll into view, staggered within each section
+// animasi fade in pas di-scroll
 const reveals = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window) {
   document.querySelectorAll("section").forEach((section) => {
@@ -34,7 +34,7 @@ if ("IntersectionObserver" in window) {
         if (entry.isIntersecting) {
           entry.target.classList.add("visible");
           io.unobserve(entry.target);
-          // Drop the stagger delay afterwards so hover effects stay instant-to-start
+          // hapus delay biar hover ga telat
           setTimeout(() => (entry.target.style.transitionDelay = ""), 1200);
         }
       });
@@ -46,7 +46,7 @@ if ("IntersectionObserver" in window) {
   reveals.forEach((el) => el.classList.add("visible"));
 }
 
-// Highlight the nav link for the section in view
+// highlight menu nav sesuai section
 const links = document.querySelectorAll(".nav-links a");
 const sections = [...links].map((a) => document.querySelector(a.getAttribute("href")));
 const spy = new IntersectionObserver(

@@ -181,7 +181,7 @@ ul { list-style: none; }
   .nav-links a { font-size: 0.82rem; }
 }
 
-/* Respect reduced-motion preference */
+/* reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

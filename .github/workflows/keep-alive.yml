@@ -1,24 +1,16 @@
-# Pings the demo backends every few days so the free tiers behind them
-# (two Supabase projects) are not paused for inactivity.
-#
-# Set these as repository variables (Settings -> Secrets and variables -> Actions -> Variables):
-#   TEXT_TO_SQL_API  e.g. https://text-to-query-xxx.vercel.app   (touches the Text-to-SQL Supabase project)
-#   DIY_RAG_API      e.g. https://diy-rag-xxx.vercel.app         (same Supabase project, diyrag schema)
-#   NOTFLIX_API      e.g. https://notflix-api.vercel.app          (/genres touches the movierecsys Supabase project)
-# Any variable left empty is skipped.
-#
-# GitHub turns off scheduled workflows in a public repo after 60 days without activity;
-# the last step re-enables this one through the API, which resets that timer.
+# ping backend demo tiap beberapa hari biar supabase free ga ke-pause
+# repo variables: TEXT_TO_SQL_API, DIY_RAG_API, NOTFLIX_API (kosong = skip)
+# step terakhir buat nyalain ulang workflow (github matiin schedule kalo 60 hari ga ada aktivitas)
 
 name: Keep demos alive
 
 on:
   schedule:
-    - cron: "0 1 */2 * *" # every 2 days, 01:00 UTC
+    - cron: "0 1 */2 * *" # tiap 2 hari
   workflow_dispatch:
 
 permissions:
-  actions: write # to keep this schedule enabled (see the last step)
+  actions: write
 
 jobs:
   ping:
