@@ -1,14 +1,14 @@
 # Pings the demo backends every few days so the free tiers behind them
-# (two Supabase projects, Hugging Face Spaces) are not paused for inactivity.
+# (two Supabase projects) are not paused for inactivity.
 #
 # Set these as repository variables (Settings -> Secrets and variables -> Actions -> Variables):
 #   TEXT_TO_SQL_API  e.g. https://text-to-query-xxx.vercel.app   (touches the Text-to-SQL Supabase project)
 #   DIY_RAG_API      e.g. https://diy-rag-xxx.vercel.app         (same Supabase project, diyrag schema)
-#   NOTFLIX_API      e.g. https://<user>-notflix-api.hf.space     (wakes the Space; its startup touches movierecsys)
+#   NOTFLIX_API      e.g. https://notflix-api.vercel.app          (/genres touches the movierecsys Supabase project)
 # Any variable left empty is skipped.
 #
-# Note: GitHub turns off scheduled workflows in a repo with no commits for 60 days.
-# If that happens, re-enable it from the Actions tab.
+# GitHub turns off scheduled workflows in a public repo after 60 days without activity;
+# the last step re-enables this one through the API, which resets that timer.
 
 name: Keep demos alive
 
@@ -16,6 +16,9 @@ on:
   schedule:
     - cron: "0 1 */2 * *" # every 2 days, 01:00 UTC
   workflow_dispatch:
+
+permissions:
+  actions: write # to keep this schedule enabled (see the last step)
 
 jobs:
   ping:
@@ -44,6 +47,12 @@ jobs:
 
           [ -n "$TEXT_TO_SQL_API" ] && ping "text-to-query (Supabase)" "${TEXT_TO_SQL_API%/}/health-check?deep=true"
           [ -n "$DIY_RAG_API" ] && ping "diy-rag (Supabase)" -H "X-Session-Id: keepalive-ping" "${DIY_RAG_API%/}/documents/status"
-          [ -n "$NOTFLIX_API" ] && ping "notflix (HF Space)" "${NOTFLIX_API%/}/health"
+          [ -n "$NOTFLIX_API" ] && ping "notflix (Supabase)" "${NOTFLIX_API%/}/genres"
 
           exit $failed
+
+      - name: Keep this schedule enabled
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/keep-alive.yml/enable"
